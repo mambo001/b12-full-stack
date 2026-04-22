@@ -7,8 +7,7 @@ from datetime import datetime, timezone
 
 import requests
 
-ENDPOINT = "https://b12.io/apply/submission"
-
+ENDPOINT_URL = os.environ.get("ENDPOINT_URL", "")
 def build_payload(action_run_link):
     return {
         "action_run_link": action_run_link,
@@ -35,12 +34,12 @@ def submit(action_run_link, signing_secret):
     body = canonicalize(payload)
     signature = sign_payload(body, signing_secret)
 
-    print(f"Submitting to {ENDPOINT}...")
+    print(f"Submitting to {ENDPOINT_URL}...")
     print(f"Payload: {body.decode('utf-8')}")
     print(f"Signature: {signature}")
 
     response = requests.post(
-        ENDPOINT,
+        ENDPOINT_URL,
         data=body,
         headers={
             "Content-Type": "application/json",

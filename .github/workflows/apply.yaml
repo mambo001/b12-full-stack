@@ -21,6 +21,7 @@ jobs:
 
             - name: Submit application
               env:
+                  ENDPOINT_URL: ${{ vars.ENDPOINT_URL }}
                   B12_SIGNING_SECRET: ${{ secrets.B12_SIGNING_SECRET }}
                   ACTION_RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
               run: python main.py
